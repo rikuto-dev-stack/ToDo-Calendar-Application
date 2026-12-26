@@ -1,0 +1,121 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #222;
+  background: #fff;
+  font-family: system-ui, sans-serif;
+}
+main {
+  padding: 16px;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+h1 {
+  margin: 0;
+  font-size: 22px;
+}
+nav {
+  display: flex;
+  gap: 4px;
+}
+button,
+input {
+  font: inherit;
+}
+.error {
+  color: #b00020;
+}
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border: 1px solid #ccc;
+}
+.day {
+  display: flex;
+  flex-direction: column;
+  min-height: 70vh;
+  padding: 8px;
+}
+.day + .day {
+  border-left: 1px solid #ccc;
+}
+.today {
+  background: #eef5ff;
+}
+h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+ul {
+  flex: 1;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 14px;
+}
+li label {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+li span {
+  overflow-wrap: anywhere;
+}
+li time {
+  margin-right: 4px;
+  font-weight: 600;
+}
+li button {
+  padding: 0 6px;
+  border: 0;
+  color: #666;
+  background: none;
+  cursor: pointer;
+}
+.done span {
+  color: #666;
+  text-decoration: line-through;
+}
+form {
+  display: grid;
+  gap: 4px;
+}
+form input {
+  width: 100%;
+  min-width: 0;
+}
+
+/* スマホなど幅が狭い画面では縦に並べる */
+@media (max-width: 900px) {
+  .week {
+    grid-template-columns: 1fr;
+  }
+  .day {
+    min-height: 0;
+  }
+  .day + .day {
+    border-top: 1px solid #ccc;
+    border-left: 0;
+  }
+  form {
+    grid-template-columns: 1fr 7em auto;
+  }
+  /* 16px 未満だと iPhone が入力時に自動で拡大する */
+  form input {
+    font-size: 16px;
+  }
+}
