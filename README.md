@@ -6,6 +6,8 @@
 - `backend/`: API（Python + FastAPI）
 - DB: PostgreSQL
 
+開発の進捗は [PROGRESS.md](PROGRESS.md) にまとめています。
+
 ## 手元で動かす
 
 Docker を起動してから、このフォルダで次を実行します。
